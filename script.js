@@ -53,7 +53,12 @@ const coupons = new Map([
   [6, { title: "Un paseo juntos", message: "Vale por una caminata a donde tú quieras; quiero tomarte de la mano, escucharte y disfrutar el camino sin mirar el reloj." }],
   [10, { title: "Una escapada juntos", message: "Vale por una escapadita que planearemos juntos: elegimos la fecha y el destino y hacemos de esos días un recuerdo especial." }],
   [16, { title: "Un picnic para dos", message: "Tú escoges el lugar y yo preparo algo rico; lo demás es sentarnos juntitos, conversar y disfrutar de un momento solo para nosotros." }],
-  [27, { title: "Noche de películas", message: "Tú eliges la película y los snacks; yo pongo los abrazos. Un plan perfecto para acurrucarnos y disfrutar de estar juntitos." }]
+  [27, { title: "Noche de películas", message: "Tú eliges la película y los snacks; yo pongo los abrazos. Un plan perfecto para acurrucarnos y disfrutar de estar juntitos." }],
+  [24, {
+    title: "Tu regalo de Navidad",
+    message: "Feliz Nochebuena, Mi Chiquita. Ojalá esta noche esté llena de cariño, tranquilidad y personas que te hagan bien. Quiero que recuerdes que te quiero muchísimo, no solo hoy, sino también en los días comunes, en los difíciles y en todos los que todavía nos quedan por compartir. Además, tengo una sorpresa que sé que te va a encantar muchísimo. Te la entregaré en persona, mi bebé hermosa. 💗🎁",
+    validity: "Te la entrego en persona"
+  }]
 ]);
 
 const backdrop = document.querySelector("#surprise");
@@ -62,8 +67,10 @@ const message = document.querySelector("#letter-message");
 const closeButton = document.querySelector(".close");
 const coupon = document.querySelector("#coupon");
 const couponTitle = document.querySelector("#coupon-title");
+const couponValidity = document.querySelector(".coupon-validity");
 const day14Collage = document.querySelector("#day-14-collage");
 const day21Collage = document.querySelector("#day-21-collage");
+const day29Collage = document.querySelector("#day-29-collage");
 const anniversaryVideo = document.querySelector("#anniversary-video");
 const letter = document.querySelector(".letter");
 const introScreen = document.querySelector("#intro-screen");
@@ -100,7 +107,7 @@ function canOpen(day) {
   const today = new Date();
   return today.getMonth() !== 11
     || day <= today.getDate()
-    || ([14, 18, 21].includes(day) && previewDay === String(day));
+    || ([14, 18, 21, 29].includes(day) && previewDay === String(day));
 }
 
 function closeLetter() {
@@ -116,22 +123,29 @@ doors.forEach((door) => {
     const dayCoupon = isAvailable ? coupons.get(day) : undefined;
     const showCollage = isAvailable && day === 14;
     const showBirthdayCollage = isAvailable && day === 21;
+    const showDay29Collage = isAvailable && day === 29;
     const showVideo = isAvailable && day === 18;
 
-    dayLabel.textContent = `Puerta ${day} · Diciembre${previewDay === String(day) && [14, 18, 21].includes(day) ? " · Vista previa" : ""}`;
+    dayLabel.textContent = `Puerta ${day} · Diciembre${previewDay === String(day) && [14, 18, 21, 29].includes(day) ? " · Vista previa" : ""}`;
     coupon.hidden = !dayCoupon;
     day14Collage.hidden = !showCollage;
     day21Collage.hidden = !showBirthdayCollage;
+    day29Collage.hidden = !showDay29Collage;
     anniversaryVideo.hidden = !showVideo;
-    letter.classList.toggle("has-collage", showCollage || showBirthdayCollage);
+    letter.classList.toggle("has-collage", showCollage || showBirthdayCollage || showDay29Collage);
     letter.classList.toggle("has-video", showVideo);
-    if (dayCoupon) couponTitle.textContent = dayCoupon.title;
+    if (dayCoupon) {
+      couponTitle.textContent = dayCoupon.title;
+      couponValidity.textContent = dayCoupon.validity ?? "Canjeable cuando quieras";
+    }
     message.textContent = !isAvailable
       ? `Esta puerta se abre el ${day} de diciembre. Guarda la sorpresa para ese día, Mi Chiquita.`
       : showCollage
         ? `Ese día en la playa se quedó guardado entre mis recuerdos más bonitos. Me acuerdo de lo especial que fue compartir el mar, las fotos y ese tiempo juntos. No importa cuántas veces mire estas imágenes: siempre me van a recordar lo feliz que me hace vivir momentos así contigo.`
         : showBirthdayCollage
           ? `Qué bonito fue compartir contigo ese cumpleaños y guardar estos momentos en fotos. Más allá de la celebración, lo que más me gusta recordar es tenerte cerca y poder reír y disfrutar juntos. Gracias por sumar recuerdos tan lindos a nuestra historia; espero que nos queden muchísimas celebraciones por compartir. 💗`
+          : showDay29Collage
+            ? `Cada una de estas imágenes guarda un momento distinto, y todas me recuerdan cuánto disfruto compartir mi vida contigo. Algunos recuerdos son espontáneos y otros simplemente nos muestran tal como somos; por eso los quiero tanto. Mi deseo para ti es que nunca te falten motivos para sonreír, y ojalá yo pueda seguir regalándote muchos momentos bonitos. 💗`
         : dayCoupon?.message ?? messages[day - 1];
     letter.classList.toggle("has-long-message", Boolean(dayCoupon) || message.textContent.length > 200);
     backdrop.hidden = false;
@@ -147,7 +161,7 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !backdrop.hidden) closeLetter();
 });
 
-if (["14", "18", "21"].includes(previewDay)) {
+if (["14", "18", "21", "29"].includes(previewDay)) {
   introScreen.hidden = true;
   calendarPage.inert = false;
   calendarPage.removeAttribute("aria-hidden");

@@ -524,6 +524,32 @@ h1 {
 
 .memory-collage-birthday .collage-photo-landscape { grid-column: auto; }
 
+.memory-collage-day29 { transform: none; }
+
+.memory-collage-day29 .collage-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: none;
+  aspect-ratio: auto;
+}
+
+.memory-collage-day29 .collage-photo:nth-child(-n+2) {
+  grid-column: span 3;
+  grid-row: auto;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  transform: none;
+}
+
+.memory-collage-day29 .collage-photo:nth-child(n+3) {
+  grid-column: span 2;
+  grid-row: auto;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  transform: none;
+}
+
 .memory-collage figcaption {
   margin: 12px 4px 3px;
   color: #77564a;
@@ -667,6 +693,7 @@ h1 {
   .calendar { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 100px; gap: 8px; }
   .door:nth-child(1), .door:nth-child(10), .door:nth-child(17), .door:nth-child(24) { grid-column: span 1; }
   .door[data-day="24"] { grid-column: span 2; }
+  .memory-collage-day29 .collage-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .letter { padding-inline: 24px; }
   .intro-title { margin-bottom: 20px; }
   .doorway { height: min(42vh, 340px); }
