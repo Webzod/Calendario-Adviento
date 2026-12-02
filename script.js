@@ -66,10 +66,16 @@ const introScreen = document.querySelector("#intro-screen");
 const openCalendarButton = document.querySelector("#open-calendar");
 const calendarPage = document.querySelector("#calendar-page");
 const calendar = document.querySelector(".calendar");
-const doors = document.querySelectorAll(".door");
+const doors = Array.from(calendar.querySelectorAll(".door"));
 const previewDay = new URLSearchParams(window.location.search).get("preview");
 
+for (let index = doors.length - 1; index > 0; index--) {
+  const randomIndex = Math.floor(Math.random() * (index + 1));
+  [doors[index], doors[randomIndex]] = [doors[randomIndex], doors[index]];
+}
+
 doors.forEach((door, index) => {
+  calendar.append(door);
   door.style.setProperty("--reveal-delay", `${index * 45}ms`);
 });
 
@@ -141,5 +147,5 @@ if (["14", "18", "21"].includes(previewDay)) {
   calendarPage.inert = false;
   calendarPage.removeAttribute("aria-hidden");
   calendar.classList.add("is-revealed");
-  doors[Number(previewDay) - 1].click();
+  calendar.querySelector(`.door[data-day="${previewDay}"]`).click();
 }

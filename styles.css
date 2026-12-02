@@ -331,23 +331,73 @@ h1 {
 
 .door:nth-child(7), .door:nth-child(19) { grid-row: span 2; }
 
-.door:nth-child(24) {
+.door[data-day="24"] {
+  grid-column: span 2;
+  grid-row: span 2;
+  border: 1px solid #ffe3a0;
+  color: #5b3510;
+  background:
+    radial-gradient(circle at 15% 18%, #fff9d8 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 84% 23%, #fff9d8 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 83% 82%, #fff9d8 0 1px, transparent 2px),
+    linear-gradient(90deg, transparent 42%, #fff0b2 43% 49%, #a36518 49% 51%, #fff0b2 51% 58%, transparent 59%),
+    linear-gradient(0deg, transparent 42%, #fff0b2 43% 49%, #a36518 49% 51%, #fff0b2 51% 58%, transparent 59%),
+    linear-gradient(145deg, #fff1ad 0%, #f1c653 48%, #b97818 100%);
+  box-shadow: 0 12px 30px rgba(255, 197, 73, .34), inset 0 0 0 5px rgba(255, 255, 255, .25);
+  animation: gift-glow 2.8s ease-in-out infinite;
+}
+
+.door[data-day="24"]::before {
+  z-index: 0;
+  top: 10%;
+  right: auto;
+  left: 50%;
+  width: 58px;
+  height: 30px;
+  border: 0;
+  border-radius: 0;
+  background:
+    radial-gradient(ellipse at 25% 50%, transparent 30%, #fff0b6 34% 48%, #9a641a 51% 55%, transparent 60%),
+    radial-gradient(ellipse at 75% 50%, transparent 30%, #fff0b6 34% 48%, #9a641a 51% 55%, transparent 60%);
+  transform: translateX(-50%);
+}
+
+.door[data-day="24"]::after {
+  position: absolute;
+  top: 13%;
+  right: 12%;
+  color: #fffce5;
+  content: "✦";
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  pointer-events: none;
+  text-shadow: -38px 28px 0 rgba(255, 252, 229, .9), -8px 55px 0 rgba(255, 252, 229, .8);
+}
+
+.door[data-day="24"] .door-number {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  text-shadow: 0 1px 3px rgba(255, 255, 255, .7);
+}
+
+.door[data-day="24"] .door-mark {
+  z-index: 1;
+  color: #fff8d2;
+  text-shadow: 0 0 10px rgba(255, 255, 255, .9);
+}
+
+.door[data-day="31"] {
   background:
     radial-gradient(circle at 50% 45%, rgba(255,255,255,.34), transparent 45%),
     linear-gradient(145deg, #f1d77d, #bb842c);
   color: #54251d;
 }
 
-.door:nth-child(24) .door-number { font-size: clamp(2.5rem, 6vw, 5rem); }
+.door[data-day="31"] .door-number { font-size: clamp(2.2rem, 5vw, 4rem); }
 
-.door:nth-child(31) {
-  background:
-    radial-gradient(circle at 50% 45%, rgba(255,255,255,.34), transparent 45%),
-    linear-gradient(145deg, #f1d77d, #bb842c);
-  color: #54251d;
+@keyframes gift-glow {
+  50% { filter: brightness(1.1); box-shadow: 0 14px 36px rgba(255, 197, 73, .48), inset 0 0 0 5px rgba(255, 255, 255, .35); }
 }
-
-.door:nth-child(31) .door-number { font-size: clamp(2.2rem, 5vw, 4rem); }
 
 .hint {
   margin: 21px 0 0;
@@ -609,7 +659,7 @@ h1 {
   .page { padding-inline: 13px; }
   .calendar { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 100px; gap: 8px; }
   .door:nth-child(1), .door:nth-child(10), .door:nth-child(17), .door:nth-child(24) { grid-column: span 1; }
-  .door:nth-child(24) { grid-column: span 2; }
+  .door[data-day="24"] { grid-column: span 2; }
   .letter { padding-inline: 24px; }
   .intro-title { margin-bottom: 20px; }
   .doorway { height: min(42vh, 340px); }
