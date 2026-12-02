@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#210e12">
+  <title>Para Mi Chiquita — Calendario de diciembre</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="intro-screen" id="intro-screen">
+    <div class="intro-content">
+      <p class="intro-eyebrow">Una sorpresa te espera</p>
+      <h1 class="intro-title">Diciembre<br>para ti</h1>
+      <div class="doorway">
+        <span class="door-glow" aria-hidden="true"></span>
+        <button class="welcome-door" id="open-calendar" type="button" aria-label="Abrir la puerta y descubrir el calendario">
+          <span class="welcome-door-panel" aria-hidden="true"></span>
+          <span class="welcome-door-knob" aria-hidden="true"></span>
+          <span class="welcome-door-star" aria-hidden="true">✦</span>
+        </button>
+      </div>
+      <p class="intro-instruction">Toca la puerta para descubrir tus sorpresas</p>
+    </div>
+  </div>
+
+  <main class="page" id="calendar-page" inert aria-hidden="true">
+    <header class="intro">
+      <span class="sparkle sparkle-one" aria-hidden="true">✦</span>
+      <span class="sparkle sparkle-two" aria-hidden="true">✧</span>
+      <p class="eyebrow">Para</p>
+      <h1>Mi Chiquita</h1>
+      <p class="message">
+        Este diciembre, cada mañana tienes una sorpresa. 31 días para recordarte lo mucho que te quiero.
+        <span class="signature">Con cariño, Tu Rarito ♥</span>
+      </p>
+    </header>
+
+    <section class="calendar" aria-label="Calendario de diciembre: elige una puerta">
+      <button class="door" type="button" data-day="1" aria-label="Abrir puerta 1"><span class="door-number">1</span><span class="door-mark" aria-hidden="true">✦</span></button>
+      <button class="door" type="button" data-day="2" aria-label="Abrir puerta 2"><span class="door-number">2</span></button>
+      <button class="door" type="button" data-day="3" aria-label="Abrir puerta 3"><span class="door-number">3</span></button>
+      <button class="door" type="button" data-day="4" aria-label="Abrir puerta 4"><span class="door-number">4</span></button>
+      <button class="door" type="button" data-day="5" aria-label="Abrir puerta 5"><span class="door-number">5</span></button>
+      <button class="door" type="button" data-day="6" aria-label="Abrir puerta 6"><span class="door-number">6</span></button>
+      <button class="door" type="button" data-day="7" aria-label="Abrir puerta 7"><span class="door-number">7</span><span class="door-mark" aria-hidden="true">❄</span></button>
+      <button class="door" type="button" data-day="8" aria-label="Abrir puerta 8"><span class="door-number">8</span></button>
+      <button class="door" type="button" data-day="9" aria-label="Abrir puerta 9"><span class="door-number">9</span></button>
+      <button class="door" type="button" data-day="10" aria-label="Abrir puerta 10"><span class="door-number">10</span></button>
+      <button class="door" type="button" data-day="11" aria-label="Abrir puerta 11"><span class="door-number">11</span></button>
+      <button class="door" type="button" data-day="12" aria-label="Abrir puerta 12"><span class="door-number">12</span><span class="door-mark" aria-hidden="true">✧</span></button>
+      <button class="door" type="button" data-day="13" aria-label="Abrir puerta 13"><span class="door-number">13</span></button>
+      <button class="door" type="button" data-day="14" aria-label="Abrir puerta 14"><span class="door-number">14</span></button>
+      <button class="door" type="button" data-day="15" aria-label="Abrir puerta 15"><span class="door-number">15</span></button>
+      <button class="door" type="button" data-day="16" aria-label="Abrir puerta 16"><span class="door-number">16</span></button>
+      <button class="door" type="button" data-day="17" aria-label="Abrir puerta 17"><span class="door-number">17</span></button>
+      <button class="door" type="button" data-day="18" aria-label="Abrir puerta 18"><span class="door-number">18</span><span class="door-mark" aria-hidden="true">✦</span></button>
+      <button class="door" type="button" data-day="19" aria-label="Abrir puerta 19"><span class="door-number">19</span></button>
+      <button class="door" type="button" data-day="20" aria-label="Abrir puerta 20"><span class="door-number">20</span></button>
+      <button class="door" type="button" data-day="21" aria-label="Abrir puerta 21"><span class="door-number">21</span></button>
+      <button class="door" type="button" data-day="22" aria-label="Abrir puerta 22"><span class="door-number">22</span></button>
+      <button class="door" type="button" data-day="23" aria-label="Abrir puerta 23"><span class="door-number">23</span></button>
+      <button class="door" type="button" data-day="24" aria-label="Abrir puerta 24"><span class="door-number">24</span><span class="door-mark" aria-hidden="true">🎁</span></button>
+      <button class="door" type="button" data-day="25" aria-label="Abrir puerta 25"><span class="door-number">25</span></button>
+      <button class="door" type="button" data-day="26" aria-label="Abrir puerta 26"><span class="door-number">26</span></button>
+      <button class="door" type="button" data-day="27" aria-label="Abrir puerta 27"><span class="door-number">27</span></button>
+      <button class="door" type="button" data-day="28" aria-label="Abrir puerta 28"><span class="door-number">28</span></button>
+      <button class="door" type="button" data-day="29" aria-label="Abrir puerta 29"><span class="door-number">29</span></button>
+      <button class="door" type="button" data-day="30" aria-label="Abrir puerta 30"><span class="door-number">30</span></button>
+      <button class="door" type="button" data-day="31" aria-label="Abrir puerta 31"><span class="door-number">31</span><span class="door-mark" aria-hidden="true">🎆</span></button>
+    </section>
+    <p class="hint"><span>✦</span> Una sorpresa para ti, los 31 días de diciembre <span>✦</span></p>
+  </main>
+
+  <div class="backdrop" id="surprise" hidden>
+    <section class="letter" role="dialog" aria-modal="true" aria-labelledby="letter-title" aria-describedby="letter-message">
+      <button class="close" type="button" aria-label="Cerrar">×</button>
+      <p class="letter-day" id="letter-day"></p>
+      <h2 id="letter-title">Para ti</h2>
+      <p class="letter-text" id="letter-message"></p>
+      <span class="letter-heart" aria-hidden="true">♥</span>
+    </section>
+  </div>
+</body>
+</html>
