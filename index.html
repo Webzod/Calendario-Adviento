@@ -49,13 +49,13 @@
       <button class="door" type="button" data-day="9" aria-label="Abrir puerta 9"><span class="door-number">9</span></button>
       <button class="door" type="button" data-day="10" aria-label="Abrir puerta 10"><span class="door-number">10</span></button>
       <button class="door" type="button" data-day="11" aria-label="Abrir puerta 11"><span class="door-number">11</span></button>
-      <button class="door" type="button" data-day="12" aria-label="Abrir puerta 12"><span class="door-number">12</span><span class="door-mark" aria-hidden="true">✧</span></button>
+      <button class="door" type="button" data-day="12" aria-label="Abrir puerta 12"><span class="door-number">12</span></button>
       <button class="door" type="button" data-day="13" aria-label="Abrir puerta 13"><span class="door-number">13</span></button>
       <button class="door" type="button" data-day="14" aria-label="Abrir puerta 14"><span class="door-number">14</span></button>
       <button class="door" type="button" data-day="15" aria-label="Abrir puerta 15"><span class="door-number">15</span></button>
       <button class="door" type="button" data-day="16" aria-label="Abrir puerta 16"><span class="door-number">16</span></button>
       <button class="door" type="button" data-day="17" aria-label="Abrir puerta 17"><span class="door-number">17</span></button>
-      <button class="door" type="button" data-day="18" aria-label="Abrir puerta 18"><span class="door-number">18</span><span class="door-mark" aria-hidden="true">✦</span></button>
+      <button class="door" type="button" data-day="18" aria-label="Abrir puerta 18"><span class="door-number">18</span></button>
       <button class="door" type="button" data-day="19" aria-label="Abrir puerta 19"><span class="door-number">19</span></button>
       <button class="door" type="button" data-day="20" aria-label="Abrir puerta 20"><span class="door-number">20</span></button>
       <button class="door" type="button" data-day="21" aria-label="Abrir puerta 21"><span class="door-number">21</span></button>
@@ -78,6 +78,39 @@
       <button class="close" type="button" aria-label="Cerrar">×</button>
       <p class="letter-day" id="letter-day"></p>
       <h2 id="letter-title">Para ti</h2>
+      <figure class="memory-collage" id="day-14-collage" hidden aria-labelledby="memory-caption">
+        <div class="collage-grid">
+          <img class="collage-photo collage-photo-landscape" src="assets/playa-1-apaisada.jpeg" alt="Un recuerdo juntos bajo la sombra en la playa">
+          <img class="collage-photo collage-photo-landscape" src="assets/playa-2-apaisada.png" alt="Sonriendo juntos durante el paseo a la playa">
+          <img class="collage-photo collage-photo-landscape" src="assets/playa-3-apaisada.png" alt="Una foto juntos disfrutando del día de playa">
+          <img class="collage-photo collage-photo-feature" src="assets/playa-4.png" alt="Un selfie juntos en la arena">
+        </div>
+        <figcaption id="memory-caption">Un día de playa para guardar en el corazón ♥</figcaption>
+      </figure>
+      <figure class="memory-collage memory-collage-birthday" id="day-21-collage" hidden aria-labelledby="birthday-caption">
+        <div class="collage-grid">
+          <img class="collage-photo collage-photo-landscape" src="assets/cumple-1-apaisada.png" alt="Una selfie juntos en el cumpleaños">
+          <img class="collage-photo collage-photo-landscape" src="assets/cumple-2-apaisada.png" alt="Un abrazo divertido durante el cumpleaños">
+          <img class="collage-photo collage-photo-landscape" src="assets/cumple-3-apaisada.png" alt="Una sonrisa compartida en la celebración">
+          <img class="collage-photo collage-photo-landscape" src="assets/cumple-4-apaisada.png" alt="Un recuerdo juntos de ese día especial">
+        </div>
+        <figcaption id="birthday-caption">Un cumpleaños juntos para guardar en el corazón ♥</figcaption>
+      </figure>
+      <video class="anniversary-video" id="anniversary-video" controls playsinline preload="none" poster="assets/18-mesecitos-poster.jpg" hidden aria-label="Video de nuestros 18 meses">
+        <source src="assets/18-mesecitos.mp4" type="video/mp4">
+        Tu navegador no puede reproducir este video.
+      </video>
+      <article class="coupon" id="coupon" hidden aria-labelledby="coupon-title">
+        <div class="coupon-main">
+          <p class="coupon-label">Válido por</p>
+          <h3 id="coupon-title"></h3>
+          <p class="coupon-validity">Canjeable cuando quieras</p>
+        </div>
+        <div class="coupon-stub" aria-hidden="true">
+          <span>♥</span>
+          <small>PARA TI</small>
+        </div>
+      </article>
       <p class="letter-text" id="letter-message"></p>
       <span class="letter-heart" aria-hidden="true">♥</span>
     </section>
